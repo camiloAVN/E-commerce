@@ -78,7 +78,8 @@ export const SideBar = () => {
                             <span className="ml-3 text-xl">Perfil</span>
                         </Link>
                         <Link
-                            href="/"
+                            href="/orders"
+                            onClick={()=>{closeMenu()}}
                             className="flex items-center mt-3 p-4 hover:bg-gray-300 rounded-4xl transition-all "
                         >
                             <IoTicketOutline size={20}/>
@@ -130,13 +131,15 @@ export const SideBar = () => {
                         
                         <Link
                             href="/"
+                            onClick={()=>closeMenu()}
                             className="flex items-center mt-3 p-4 hover:bg-gray-300 rounded-4xl transition-all "
                         >
                             <IoShirtOutline size={20}/>
                             <span className="ml-3 text-xl">Productos</span>
                         </Link>
                         <Link
-                            href="/"
+                            href="/orders"
+                            onClick={()=>closeMenu()}
                             className="flex items-center mt-3 p-4 hover:bg-gray-300 rounded-4xl transition-all "
                         >
                             <IoTicketOutline size={20}/>
@@ -144,6 +147,7 @@ export const SideBar = () => {
                         </Link>
                         <Link
                             href="/"
+                            onClick={()=>closeMenu()}
                             className="flex items-center mt-3 p-4 hover:bg-gray-300 rounded-4xl transition-all "
                         >
                             <IoPeopleOutline size={20}/>

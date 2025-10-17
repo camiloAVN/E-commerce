@@ -73,7 +73,7 @@ export const CartModal = () =>{
 
               {/* Checkout Button */}
               <div className="w-full flex justify-center text-center">
-                <Link  href='./checkout/address' onClick={()=>{closeCart()}} className="w-full bg-gradient-to-r from-lime-400 to-emerald-500 hover:from-lime-500 hover:to-emerald-600 text-white py-4 rounded-xl font-semibold shadow-lg hover:shadow-lime-400/25 transition-all duration-300 transform hover:scale-[1.02]">
+                <Link  href='/checkout/address' onClick={()=>{closeCart()}} className="w-full bg-gradient-to-r from-lime-400 to-emerald-500 hover:from-lime-500 hover:to-emerald-600 text-white py-4 rounded-xl font-semibold shadow-lg hover:shadow-lime-400/25 transition-all duration-300 transform hover:scale-[1.02]">
                     Proceed to Checkout
                 </Link>
               </div>

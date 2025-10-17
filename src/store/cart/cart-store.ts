@@ -18,6 +18,8 @@ interface State{
         itemsInCart: number;
     };
 
+    clearCart:()=> void;
+
 }
 
 export const useCartStore = create<State>()(
@@ -88,6 +90,10 @@ export const useCartStore = create<State>()(
 
                 set({cart: updatedCartProducts});
 
+            },
+
+            clearCart: ()=>{
+                set({cart:[]})
             }
 
         })

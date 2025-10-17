@@ -14,7 +14,7 @@ export const OrderSummary = () => {
 
     const { subTotal, tax, total, itemsInCart } = useMemo(() => {
     const subTotal = cart.reduce((acc, p) => acc + p.quantity * p.price, 0);
-    const tax = subTotal * 0.15;
+    const tax = subTotal * 0.10;
     const total = subTotal + tax;
     const itemsInCart = cart.reduce((acc, p) => acc + p.quantity, 0);
     return { subTotal, tax, total, itemsInCart };

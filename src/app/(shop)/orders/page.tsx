@@ -1,87 +1,21 @@
-"use client";
 
 import { IoEye } from "react-icons/io5";
 import { FaReceipt, FaCheck, FaClock, FaTimes } from "react-icons/fa";
 import { LuSearch, LuFilter } from "react-icons/lu";
 import Link from "next/link";
 import { FaAngleLeft } from "react-icons/fa";
+import { getOrdersByUser } from "@/actions";
+import { redirect } from "next/navigation";
 
-export default function OrdersPage ()  {
-  // Datos ficticios de órdenes
-  const orders = [
-    {
-      id: "AI-2025-0001234",
-      customerName: "John Doe",
-      email: "john.doe@example.com",
-      total: 129.96,
-      status: "paid",
-      date: "2025-09-09",
-      time: "14:47"
-    },
-    {
-      id: "AI-2025-0001233",
-      customerName: "Sarah Johnson",
-      email: "sarah.j@example.com",
-      total: 79.98,
-      status: "pending",
-      date: "2025-09-09",
-      time: "13:22"
-    },
-    {
-      id: "AI-2025-0001232",
-      customerName: "Mike Chen",
-      email: "mike.chen@example.com",
-      total: 199.97,
-      status: "paid",
-      date: "2025-09-08",
-      time: "16:15"
-    },
-    {
-      id: "AI-2025-0001231",
-      customerName: "Emma Wilson",
-      email: "emma.w@example.com",
-      total: 49.99,
-      status: "failed",
-      date: "2025-09-08",
-      time: "11:33"
-    },
-    {
-      id: "AI-2025-0001230",
-      customerName: "David Rodriguez",
-      email: "david.r@example.com",
-      total: 299.94,
-      status: "paid",
-      date: "2025-09-07",
-      time: "09:41"
-    },
-    {
-      id: "AI-2025-0001229",
-      customerName: "Lisa Anderson",
-      email: "lisa.anderson@example.com",
-      total: 89.97,
-      status: "pending",
-      date: "2025-09-07",
-      time: "15:28"
-    },
-    {
-      id: "AI-2025-0001228",
-      customerName: "Robert Taylor",
-      email: "rob.taylor@example.com",
-      total: 159.96,
-      status: "paid",
-      date: "2025-09-06",
-      time: "12:54"
-    },
-    {
-      id: "AI-2025-0001227",
-      customerName: "Jennifer Martinez",
-      email: "jen.martinez@example.com",
-      total: 119.98,
-      status: "paid",
-      date: "2025-09-06",
-      time: "17:12"
-    }
-  ];
+export default async function OrdersPage ()  {
+
+  const {ok, orders = []} = await getOrdersByUser();
+
+  if(!ok){
+    redirect('/auth/login')
+  }
+
+
 
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -113,25 +47,6 @@ export default function OrdersPage ()  {
 
   return (
     <div className="min-h-screen bg-black/50 rounded-4xl">
-      
-      {/* Header */}
-      <div className="sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-gray-100/50 rounded-2xl">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3 sm:space-x-4">
-              <button className="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors">
-                <FaAngleLeft className="w-5 h-5 text-gray-600" />
-              </button>
-              <div>
-                <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
-                  Orders Management
-                </h1>
-                <p className="text-xs sm:text-sm text-gray-500">View and manage all customer orders</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
 
       <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
         
@@ -201,19 +116,20 @@ export default function OrdersPage ()  {
                     </td>
                     <td className="px-6 py-4">
                       <div>
-                        <div className="text-sm font-medium text-gray-900">{order.customerName}</div>
-                        <div className="text-sm text-gray-500">{order.email}</div>
+                        <div className="text-sm text-gray-900">{`productos: ${order.itemsInOrder}`}</div>
+                        <div className="text-sm text-gray-500">{order.OrderAddress?.firstName}</div>
+                        <div className="text-sm text-gray-500">email</div>
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">{order.date}</div>
-                      <div className="text-sm text-gray-500">{order.time}</div>
+                      <div className="text-sm text-gray-900">{order?.createdAt.toLocaleDateString('es-CO')}</div>
+                      <div className="text-sm text-gray-500">{order?.createdAt.toLocaleTimeString('es-CO')}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="text-sm font-semibold text-gray-900">${order.total.toFixed(2)}</span>
+                      <span className="text-sm font-semibold text-gray-900">${order.total}</span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      {getStatusBadge(order.status)}
+                      {getStatusBadge(order?.isPaid? 'paid':'failed')}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <Link
@@ -237,17 +153,17 @@ export default function OrdersPage ()  {
                 <div className="flex items-start justify-between mb-3">
                   <div>
                     <h3 className="font-semibold text-gray-800 text-sm">{order.id}</h3>
-                    <p className="text-xs text-gray-500">{order.date} at {order.time}</p>
+                    <p className="text-xs text-gray-500">{order?.createdAt.toLocaleDateString('es-CO')} at {order?.createdAt.toLocaleTimeString('es-CO')}</p>
                   </div>
-                  {getStatusBadge(order.status)}
+                  {getStatusBadge(order?.isPaid? 'paid':'pending')}
                 </div>
                 
                 <div className="space-y-2 mb-4">
                   <div>
-                    <p className="font-medium text-gray-800 text-sm">{order.customerName}</p>
-                    <p className="text-xs text-gray-500">{order.email}</p>
+                    <p className="font-medium text-gray-800 text-sm">{order.OrderAddress?.firstName}</p>
+                    <p className="text-xs text-gray-500">email</p>
                   </div>
-                  <p className="font-semibold text-gray-800">${order.total.toFixed(2)}</p>
+                  <p className="font-semibold text-gray-800">${order.total}</p>
                 </div>
                 
                 <Link

@@ -2,6 +2,7 @@
 
 import { QuantitySelector } from "@/components";
 import { useCartStore, useUIStore } from "@/store";
+import { currencyFormat } from "@/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -72,7 +73,7 @@ export const ProductsInCart = () => {
 
                     <div className="flex items-center space-x-3">
                         <span className="font-bold text-lg text-gray-800">
-                        ${(item.price).toFixed(2)}
+                        ${currencyFormat(item.price)}
                         </span>
 
                         <button 
