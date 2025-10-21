@@ -1,6 +1,6 @@
 "use client";
 
-import { QuantitySelector } from "@/components";
+import { ProductImage, QuantitySelector } from "@/components";
 import { useCartStore, useUIStore } from "@/store";
 import { currencyFormat } from "@/utils";
 import Image from "next/image";
@@ -43,8 +43,8 @@ export const ProductsInCart = () => {
                     <div className="flex items-start space-x-4">
                     {/* Product Image */}
                     <div className="w-16 h-16 bg-gradient-to-br from-gray-200 to-gray-300 rounded-lg flex items-center justify-center">
-                        <Image
-                            src={`/products/${item.image}`}
+                        <ProductImage
+                            src={item.image}
                             width={100}
                             height={100}
                             alt={item.title}

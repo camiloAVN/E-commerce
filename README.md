@@ -1,36 +1,237 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 👔 E-commerce Clothing Store
 
-## Getting Started
+![Homepage Screenshot](/public/imgs/Imagen1.png)
+![Product Screenshot](/public/imgs/imagen2.png)
+![Cart Screenshot](/public/imgs/imagen3.png)
 
-First, run the development server:
+A modern, full-stack e-commerce platform for clothing retail built with Next.js, featuring a comprehensive admin panel for inventory management and integrated PayPal payment processing.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Features
+
+- **Product Catalog**: Browse and search through clothing collections
+- **Shopping Cart**: Add, remove, and update items in cart
+- **User Authentication**: Secure login and registration system
+- **Payment Integration**: Seamless checkout with PayPal
+- **Admin Dashboard**: Complete inventory management system
+  - Product CRUD operations
+  - Order management
+  - Stock control
+  - Sales analytics
+- **Responsive Design**: Mobile-first approach for all devices
+- **Image Management**: Cloud-based image storage with Cloudinary
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js](https://nextjs.org/) - React framework for production
+- **Language**: [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript
+- **Database**: [PostgreSQL](https://www.postgresql.org/) - Relational database
+- **ORM**: [Prisma](https://www.prisma.io/) - Next-generation ORM
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
+- **Media Storage**: [Cloudinary](https://cloudinary.com/) - Cloud-based image management
+- **Payments**: [PayPal](https://www.paypal.com/) - Payment processing
+- **Containerization**: [Docker](https://www.docker.com/) - Development environment
+
+## 📋 Prerequisites
+
+Before you begin, ensure you have the following installed:
+- Node.js (v18 or higher)
+- npm or yarn
+- Docker and Docker Compose
+- Git
+
+## 🔧 Installation & Setup
+
+### Development Environment
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/ecommerce-clothing.git
+   cd ecommerce-clothing
+   ```
+
+2. **Set up environment variables**
+   
+   Create a copy of `.env.template` and rename it to `.env`:
+   ```bash
+   cp .env.template .env
+   ```
+   
+   Update the variables in `.env` with your configuration:
+   ```env
+   # Database
+   DATABASE_URL="postgresql://username:password@localhost:5432/ecommerce_db"
+   
+   # NextAuth
+   NEXTAUTH_URL="http://localhost:3000"
+   NEXTAUTH_SECRET="your-secret-key"
+   
+   # Cloudinary
+   CLOUDINARY_CLOUD_NAME="your-cloud-name"
+   CLOUDINARY_API_KEY="your-api-key"
+   CLOUDINARY_API_SECRET="your-api-secret"
+   
+   # PayPal
+   PAYPAL_CLIENT_ID="your-client-id"
+   PAYPAL_CLIENT_SECRET="your-client-secret"
+   ```
+
+3. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+4. **Start the database with Docker**
+   ```bash
+   docker compose up -d
+   ```
+
+5. **Run Prisma migrations**
+   ```bash
+   npx prisma migrate dev
+   ```
+
+6. **Seed the database**
+   ```bash
+   npm run seed
+   ```
+
+7. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+8. **Clear browser localStorage**
+   
+   Open your browser's developer tools and clear the localStorage to ensure a clean start.
+
+The application will be available at [http://localhost:3000](http://localhost:3000)
+
+## 📁 Project Structure
+
+```
+├── app/                    # Next.js app directory
+│   ├── (shop)/            # Public shop routes
+│   ├── admin/             # Admin panel routes
+│   └── api/               # API routes
+├── components/            # React components
+├── prisma/               # Database schema and migrations
+│   ├── migrations/       # Database migrations
+│   └── schema.prisma     # Prisma schema
+├── public/               # Static files
+│   └── img/             # Images
+├── lib/                  # Utility functions and configurations
+├── hooks/                # Custom React hooks
+├── types/                # TypeScript type definitions
+└── docker-compose.yml    # Docker configuration
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🗄️ Database Schema
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The application uses PostgreSQL with Prisma ORM. Key models include:
+- **User**: Customer and admin accounts
+- **Product**: Clothing items with variations
+- **Order**: Purchase records
+- **Category**: Product categorization
+- **Cart**: Shopping cart management
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔐 Admin Panel
 
-## Learn More
+Access the admin panel at `/admin` with administrator credentials.
 
-To learn more about Next.js, take a look at the following resources:
+Features include:
+- Product management (CRUD operations)
+- Order processing and tracking
+- Inventory control
+- User management
+- Sales reports and analytics
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 💳 Payment Integration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+PayPal integration allows for:
+- Secure payment processing
+- Order confirmation
+- Refund management
+- Transaction history
 
-## Deploy on Vercel
+## 🖼️ Image Management
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Cloudinary integration provides:
+- Automatic image optimization
+- Responsive image delivery
+- Image transformations
+- CDN distribution
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📜 Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run seed` - Seed database with sample data
+- `npm run prisma:generate` - Generate Prisma client
+- `npm run prisma:studio` - Open Prisma Studio
+
+## 🐳 Docker Commands
+
+- `docker compose up -d` - Start containers in detached mode
+- `docker compose down` - Stop and remove containers
+- `docker compose logs -f` - View container logs
+- `docker compose ps` - List running containers
+
+## 🚀 Deployment
+
+### Production Build
+
+1. Build the application:
+   ```bash
+   npm run build
+   ```
+
+2. Set production environment variables
+
+3. Run database migrations:
+   ```bash
+   npx prisma migrate deploy
+   ```
+
+4. Start the production server:
+   ```bash
+   npm start
+   ```
+
+## 🧪 Testing
+
+```bash
+# Run unit tests
+npm run test
+
+# Run e2e tests
+npm run test:e2e
+
+# Run with coverage
+npm run test:coverage
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👥 Authors
+
+- Your Name - [GitHub Profile](https://github.com/yourusername)
+
+## 🙏 Acknowledgments
+
+- Next.js team for the amazing framework
+- Prisma team for the powerful ORM
+- All contributors and open-source maintainers
+
+Made with ❤️ by camiloAVN

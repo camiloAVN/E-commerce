@@ -13,6 +13,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
 import './slideshow.css'
 import Image from 'next/image';
+import { ProductImage } from '../product-image/ProductImage';
 
 interface Props{
   images?: string[];
@@ -48,11 +49,12 @@ export const ProductSlideShow = ({images, title="imagen", className}:Props) => {
         {
           images?.map(image =>(
             <SwiperSlide key={image}>
-              <Image
-                fill
-                src={`/products/${image}`}
+              <ProductImage
+                src={image}
                 alt={title}
                 className='rounded-lg'
+                width={1024}
+                height={800}
               />
             </SwiperSlide>
           ))
@@ -74,10 +76,10 @@ export const ProductSlideShow = ({images, title="imagen", className}:Props) => {
           {
             images?.map(image =>(
               <SwiperSlide key={image}>
-                <Image
+                <ProductImage
                   width={280}
                   height={280}
-                  src={`/products/${image}`}
+                  src={image}
                   alt={title}
                   className='rounded-lg object-fill'
                 />

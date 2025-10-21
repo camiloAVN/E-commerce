@@ -130,7 +130,7 @@ export const SideBar = () => {
                         <div className="w-full h-px bg-gray-400 my-5"/>
                         
                         <Link
-                            href="/"
+                            href="/admin/products"
                             onClick={()=>closeMenu()}
                             className="flex items-center mt-3 p-4 hover:bg-gray-300 rounded-4xl transition-all "
                         >
@@ -138,7 +138,7 @@ export const SideBar = () => {
                             <span className="ml-3 text-xl">Productos</span>
                         </Link>
                         <Link
-                            href="/orders"
+                            href="/admin/orders"
                             onClick={()=>closeMenu()}
                             className="flex items-center mt-3 p-4 hover:bg-gray-300 rounded-4xl transition-all "
                         >
@@ -146,7 +146,7 @@ export const SideBar = () => {
                             <span className="ml-3 text-xl">Ordenes</span>
                         </Link>
                         <Link
-                            href="/"
+                            href="/admin/users"
                             onClick={()=>closeMenu()}
                             className="flex items-center mt-3 p-4 hover:bg-gray-300 rounded-4xl transition-all "
                         >

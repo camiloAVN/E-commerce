@@ -6,6 +6,7 @@ import Link from "next/link";
 import { FaAngleLeft } from "react-icons/fa";
 import { getOrdersByUser } from "@/actions";
 import { redirect } from "next/navigation";
+import { Pagination } from "@/components";
 
 export default async function OrdersPage ()  {
 
@@ -58,7 +59,7 @@ export default async function OrdersPage ()  {
                 <FaReceipt className="w-4 h-4 text-white" />
               </div>
               <div>
-                <h2 className="text-lg sm:text-xl font-bold text-gray-800">All Orders</h2>
+                <h2 className="text-lg sm:text-xl font-bold text-gray-800">My Orders</h2>
                 <p className="text-xs sm:text-sm text-gray-500">{orders.length} total orders</p>
               </div>
             </div>
@@ -179,26 +180,8 @@ export default async function OrdersPage ()  {
         </div>
 
         {/* Pagination */}
-        <div className="mt-6 flex flex-col sm:flex-row items-center justify-between">
-          <p className="text-sm text-white mb-4 sm:mb-0">
-            Showing 1 to {orders.length} of {orders.length} results
-          </p>
-          
-          <div className="flex items-center space-x-2">
-            <button className="px-3 py-1.5 bg-lime-400 text-white text-sm border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50" disabled>
-              Previous
-            </button>
-            <button className="px-3 py-1.5 text-sm bg-lime-100 text-lime-700 border border-lime-200 rounded-lg font-medium">
-              1
-            </button>
-            <button className="px-3 py-1.5 bg-lime-400 text-black text-sm border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-              2
-            </button>
-            <button className="px-3 py-1.5 bg-lime-400 text-black text-sm border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-              Next
-            </button>
-          </div>
-        </div>
+        <Pagination totalPages={3}/>
+
       </div>
     </div>
   );
