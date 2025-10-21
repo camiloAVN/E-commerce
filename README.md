@@ -1,8 +1,8 @@
 # 👔 E-commerce Clothing Store
 
 ![Homepage Screenshot](/public/imgs/Imagen1.png)
-![Product Screenshot](/public/imgs/imagen2.png)
-![Cart Screenshot](/public/imgs/imagen3.png)
+![Product Screenshot](/public/imgs/Imagen2.png)
+![Cart Screenshot](/public/imgs/Imagen3.png)
 
 A modern, full-stack e-commerce platform for clothing retail built with Next.js, featuring a comprehensive admin panel for inventory management and integrated PayPal payment processing.
 
@@ -45,7 +45,7 @@ Before you begin, ensure you have the following installed:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/ecommerce-clothing.git
+   git clone https://github.com/camiloAVN/E-commerce.git
    cd ecommerce-clothing
    ```
 
@@ -220,13 +220,6 @@ npm run test:coverage
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👥 Authors
-
-- Your Name - [GitHub Profile](https://github.com/yourusername)
 
 ## 🙏 Acknowledgments
 
