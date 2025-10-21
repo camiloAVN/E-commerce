@@ -1,8 +1,15 @@
 # 👔 E-commerce Clothing Store
 
-![Homepage Screenshot](/public/imgs/Imagen1.png)
-![Product Screenshot](/public/imgs/Imagen2.png)
-![Cart Screenshot](/public/imgs/Imagen3.png)
+
+<div align="center">
+  <img src="public/imgs/Imagen1.png" alt="Homepage Screenshot" width="45%" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="public/imgs/Imagen2.png" alt="Admin Panel Screenshot" width="45%" />
+    &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="public/imgs/Imagen3.png" alt="Admin Panel Screenshot" width="45%" />
+</div>
+<br />
+
 
 A modern, full-stack e-commerce platform for clothing retail built with Next.js, featuring a comprehensive admin panel for inventory management and integrated PayPal payment processing.
 
